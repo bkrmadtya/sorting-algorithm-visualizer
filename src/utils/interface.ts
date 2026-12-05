@@ -1,11 +1,11 @@
-import { Bar } from '@/utils'
+import { Bar, Operation } from '@/utils'
 
 export interface IAlgorithm {
-  sort: (arr: Bar[]) => Bar[][]
+  sort: (arr: Bar[]) => Operation[]
 }
 
 export interface ISortingAlgorithm {
-  new (colorMode: boolean): IAlgorithm
+  new (): IAlgorithm
 }
 
 export interface ITableOfContent {
