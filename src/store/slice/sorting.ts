@@ -27,7 +27,7 @@ interface AlgorithmState {
 }
 
 const defaultArraySize = 25
-const defaultAnimationSpeed = 50
+const defaultAnimationSpeed = 200
 const defaultAlgorithm = 'Merge Sort'
 const defaultColorMode = false
 

@@ -43,16 +43,20 @@ const getMenuOptions = (allAlgorithms: string[]) => [
     name: SpeedOption,
     value: [
       {
+        key: '0.5x',
+        value: '400'
+      },
+      {
         key: '1x',
-        value: '100'
+        value: '200'
       },
       {
         key: '2x',
-        value: '50'
+        value: '100'
       },
       {
         key: '4x',
-        value: '20'
+        value: '50'
       }
     ]
   },
