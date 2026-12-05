@@ -1,37 +1,59 @@
 .dropdown {
-  width: 100px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
 
   &__label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    text-align: left;
-    margin: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 
   &__select {
-    width: 100%;
-    font-size: 14px;
-    border: none;
-    position: relative;
-    padding: 5px;
-    border-radius: 3px;
+    padding: 6px 28px 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23888896' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
 
     &:hover {
-      cursor: pointer;
+      border-color: var(--text-muted);
     }
 
     &:focus {
       outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    option {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
     }
   }
 
   @media screen and (max-width: 768px) {
-    width: 70px;
-    font-size: 12px;
+    gap: 8px;
 
     &__label {
-      font-size: 10px;
+      font-size: 9px;
+    }
+
+    &__select {
+      padding: 5px 24px 5px 8px;
+      font-size: 11px;
     }
   }
 }

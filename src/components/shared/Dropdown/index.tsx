@@ -6,18 +6,17 @@ type IProps = {
     key: string
     value: string
   }[]
-  onChange?: React.ReactEventHandler
+  onChange?: React.ChangeEventHandler<HTMLSelectElement>
   value?: string
 }
 
 const Dropdown: FC<IProps> = ({ name, options, onChange, value }) => {
   return (
     <div className='dropdown'>
-      <label className='dropdown__label'>{name}:</label>
+      <label className='dropdown__label'>{name}</label>
       <select
         className='dropdown__select'
-        defaultValue={value}
-        data-name={name}
+        value={value}
         name={name}
         onChange={onChange}
       >
