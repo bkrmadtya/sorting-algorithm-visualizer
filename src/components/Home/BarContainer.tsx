@@ -1,4 +1,4 @@
-import { FC, useEffect, useState, useMemo } from 'react'
+import { FC, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import { Bar } from '@/utils'
@@ -29,20 +29,6 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
     }
   }, [])
 
-  // Create a map of value -> current index for position tracking
-  const positionMap = useMemo(() => {
-    const map = new Map<number, number>()
-    step.forEach((bar, index) => {
-      map.set(bar.value, index)
-    })
-    return map
-  }, [step])
-
-  // Sort bars by value for consistent React keys, but render at their current position
-  const sortedBars = useMemo(() => {
-    return [...step].sort((a, b) => a.value - b.value)
-  }, [step])
-
   // Calculate container width based on number of bars
   const barWidth = isMobileScreen ? 5 : 8
   const containerWidth = step.length * barWidth
@@ -53,13 +39,13 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
         className='barContainer__inner'
         style={{ width: containerWidth, position: 'relative', height: '100%' }}
       >
-        {sortedBars.map(bar => (
+        {step.map((bar, index) => (
           <BarComponent
-            key={bar.value}
+            key={`${bar.value}-${index}`}
             value={bar.value}
             status={bar.status}
             isMobileScreen={isMobileScreen}
-            index={positionMap.get(bar.value) ?? 0}
+            index={index}
             animationSpeed={animationSpeed}
             barWidth={barWidth}
           />
