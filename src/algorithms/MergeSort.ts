@@ -1,41 +1,20 @@
-import { IAlgorithm, Bar, BarStatus } from '@/utils'
-
-const { ACTIVE, UNSORTED, SORTED, GREATER, LESSER, SWAPPING } = BarStatus
+import { IAlgorithm, Bar, BarStatus, Operation } from '@/utils'
 
 export default class MergeSort implements IAlgorithm {
-  private steps: Bar[][] = []
-  private colorMode: boolean
-  private current: Bar[] = []
+  private ops: Operation[] = []
+  private values: number[] = []
 
-  constructor(colorMode: boolean) {
-    this.colorMode = colorMode
-  }
+  public sort(arr: Bar[]): Operation[] {
+    this.ops = []
+    this.values = arr.map(bar => bar.value)
 
-  private pushStep(): void {
-    this.steps.push(this.current.map(bar => ({ ...bar })))
-  }
-
-  private setStatus(index: number, status: BarStatus): void {
-    if (index >= 0 && index < this.current.length) {
-      this.current[index] = { ...this.current[index], status }
-    }
-  }
-
-  public sort(arr: Bar[]): Bar[][] {
-    this.current = arr.map(bar => ({ ...bar }))
-    this.steps = []
-    this.pushStep()
-    this.pushStep()
-
-    this.mergeSort(0, arr.length - 1)
+    this.mergeSort(0, this.values.length - 1)
 
     // Mark all as sorted at the end
-    for (let i = 0; i < this.current.length; i++) {
-      this.current[i] = { ...this.current[i], status: SORTED }
-    }
-    this.pushStep()
+    const allIndices = Array.from({ length: this.values.length }, (_, i) => i)
+    this.ops.push({ type: 'mark', indices: allIndices, status: BarStatus.SORTED })
 
-    return this.steps
+    return this.ops
   }
 
   private mergeSort(left: number, right: number): void {
@@ -48,77 +27,40 @@ export default class MergeSort implements IAlgorithm {
   }
 
   private merge(left: number, mid: number, right: number): void {
-    // Create temporary arrays
-    const leftArr: Bar[] = []
-    const rightArr: Bar[] = []
-
-    for (let i = left; i <= mid; i++) {
-      leftArr.push({ ...this.current[i] })
-    }
-    for (let i = mid + 1; i <= right; i++) {
-      rightArr.push({ ...this.current[i] })
-    }
+    const leftArr = this.values.slice(left, mid + 1)
+    const rightArr = this.values.slice(mid + 1, right + 1)
 
     let i = 0
     let j = 0
     let k = left
 
     while (i < leftArr.length && j < rightArr.length) {
-      if (this.colorMode) {
-        this.setStatus(k, ACTIVE)
-        this.pushStep()
-      }
+      // Compare elements from left and right subarrays
+      // Note: We use left+i and mid+1+j as conceptual indices for comparison visualization
+      this.ops.push({ type: 'compare', indices: [left + i, mid + 1 + j] })
 
-      if (leftArr[i].value <= rightArr[j].value) {
-        if (this.colorMode) {
-          this.setStatus(k, LESSER)
-          this.pushStep()
-          this.setStatus(k, SWAPPING)
-          this.pushStep()
-        }
-
-        this.current[k] = { ...leftArr[i], status: UNSORTED }
-        this.pushStep()
+      if (leftArr[i] <= rightArr[j]) {
+        this.ops.push({ type: 'set', index: k, value: leftArr[i] })
+        this.values[k] = leftArr[i]
         i++
       } else {
-        if (this.colorMode) {
-          this.setStatus(k, GREATER)
-          this.pushStep()
-          this.setStatus(k, SWAPPING)
-          this.pushStep()
-        }
-
-        this.current[k] = { ...rightArr[j], status: UNSORTED }
-        this.pushStep()
+        this.ops.push({ type: 'set', index: k, value: rightArr[j] })
+        this.values[k] = rightArr[j]
         j++
       }
       k++
     }
 
     while (i < leftArr.length) {
-      if (this.colorMode) {
-        this.setStatus(k, ACTIVE)
-        this.pushStep()
-        this.setStatus(k, SWAPPING)
-        this.pushStep()
-      }
-
-      this.current[k] = { ...leftArr[i], status: UNSORTED }
-      this.pushStep()
+      this.ops.push({ type: 'set', index: k, value: leftArr[i] })
+      this.values[k] = leftArr[i]
       i++
       k++
     }
 
     while (j < rightArr.length) {
-      if (this.colorMode) {
-        this.setStatus(k, ACTIVE)
-        this.pushStep()
-        this.setStatus(k, SWAPPING)
-        this.pushStep()
-      }
-
-      this.current[k] = { ...rightArr[j], status: UNSORTED }
-      this.pushStep()
+      this.ops.push({ type: 'set', index: k, value: rightArr[j] })
+      this.values[k] = rightArr[j]
       j++
       k++
     }

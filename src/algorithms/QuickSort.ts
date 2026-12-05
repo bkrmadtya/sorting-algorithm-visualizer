@@ -1,48 +1,20 @@
-import { IAlgorithm, Bar, BarStatus } from '@/utils'
-
-const { ACTIVE, SORTED, UNSORTED, PIVOT, GREATER, LESSER, SWAPPING } = BarStatus
+import { IAlgorithm, Bar, BarStatus, Operation } from '@/utils'
 
 export default class QuickSort implements IAlgorithm {
-  private steps: Bar[][] = []
-  private colorMode: boolean
-  private current: Bar[] = []
+  private ops: Operation[] = []
+  private values: number[] = []
 
-  constructor(colorMode: boolean) {
-    this.colorMode = colorMode
-  }
+  public sort(arr: Bar[]): Operation[] {
+    this.ops = []
+    this.values = arr.map(bar => bar.value)
 
-  private pushStep(): void {
-    this.steps.push(this.current.map(bar => ({ ...bar })))
-  }
-
-  private setStatus(index: number, status: BarStatus): void {
-    if (index >= 0 && index < this.current.length) {
-      this.current[index] = { ...this.current[index], status }
-    }
-  }
-
-  private swap(index1: number, index2: number): void {
-    if (index1 === index2) return
-    const temp = this.current[index1]
-    this.current[index1] = this.current[index2]
-    this.current[index2] = temp
-  }
-
-  public sort(arr: Bar[]): Bar[][] {
-    this.current = arr.map(bar => ({ ...bar }))
-    this.steps = []
-    this.pushStep()
-    this.pushStep()
-
-    this.quickSort(0, arr.length - 1)
+    this.quickSort(0, this.values.length - 1)
 
     // Mark all as sorted at the end
-    for (let i = 0; i < this.current.length; i++) {
-      this.current[i] = { ...this.current[i], status: SORTED }
-    }
-    this.pushStep()
+    const allIndices = Array.from({ length: this.values.length }, (_, i) => i)
+    this.ops.push({ type: 'mark', indices: allIndices, status: BarStatus.SORTED })
 
-    return this.steps
+    return this.ops
   }
 
   private quickSort(low: number, high: number): void {
@@ -52,102 +24,38 @@ export default class QuickSort implements IAlgorithm {
       this.quickSort(pivotIndex + 1, high)
     } else if (low === high) {
       // Single element is sorted
-      if (this.colorMode) {
-        this.setStatus(low, SORTED)
-        this.pushStep()
-      }
+      this.ops.push({ type: 'mark', indices: [low], status: BarStatus.SORTED })
     }
   }
 
   private partition(low: number, high: number): number {
-    const pivotValue = this.current[high].value
+    // Mark pivot
+    this.ops.push({ type: 'mark', indices: [high], status: BarStatus.PIVOT })
 
-    if (this.colorMode) {
-      this.setStatus(high, PIVOT)
-      this.pushStep()
-    }
-
+    const pivotValue = this.values[high]
     let i = low - 1
 
     for (let j = low; j < high; j++) {
-      if (this.colorMode) {
-        // Step 1: Mark current element as ACTIVE
-        this.setStatus(j, ACTIVE)
-        this.pushStep()
-      }
+      this.ops.push({ type: 'compare', indices: [j, high] })
 
-      if (this.current[j].value < pivotValue) {
+      if (this.values[j] < pivotValue) {
         i++
-
         if (i !== j) {
-          if (this.colorMode) {
-            // Step 2: Show comparison result
-            this.setStatus(j, LESSER)
-            this.setStatus(i, GREATER)
-            this.pushStep()
-
-            // Step 3: Mark as SWAPPING
-            this.setStatus(j, SWAPPING)
-            this.setStatus(i, SWAPPING)
-            this.pushStep()
-          }
-
-          // Step 4: Swap
-          this.swap(i, j)
-          this.pushStep()
-
-          if (this.colorMode) {
-            // Step 5: Reset
-            this.setStatus(i, UNSORTED)
-            this.setStatus(j, UNSORTED)
-            this.pushStep()
-          }
-        } else {
-          if (this.colorMode) {
-            // No swap needed, just show it's less than pivot
-            this.setStatus(j, LESSER)
-            this.pushStep()
-            this.setStatus(j, UNSORTED)
-            this.pushStep()
-          }
-        }
-      } else {
-        if (this.colorMode) {
-          // Show it's greater than or equal to pivot
-          this.setStatus(j, GREATER)
-          this.pushStep()
-          this.setStatus(j, UNSORTED)
-          this.pushStep()
+          this.ops.push({ type: 'swap', indices: [i, j] })
+          ;[this.values[i], this.values[j]] = [this.values[j], this.values[i]]
         }
       }
     }
 
     // Place pivot in correct position
     const pivotFinalIndex = i + 1
-
     if (pivotFinalIndex !== high) {
-      if (this.colorMode) {
-        // Mark for swapping
-        this.setStatus(high, SWAPPING)
-        this.setStatus(pivotFinalIndex, SWAPPING)
-        this.pushStep()
-      }
-
-      this.swap(pivotFinalIndex, high)
-      this.pushStep()
-
-      if (this.colorMode) {
-        this.setStatus(pivotFinalIndex, SORTED)
-        this.setStatus(high, UNSORTED)
-        this.pushStep()
-      }
-    } else {
-      // Pivot is already in correct position
-      if (this.colorMode) {
-        this.setStatus(high, SORTED)
-        this.pushStep()
-      }
+      this.ops.push({ type: 'swap', indices: [pivotFinalIndex, high] })
+      ;[this.values[pivotFinalIndex], this.values[high]] = [this.values[high], this.values[pivotFinalIndex]]
     }
+
+    // Mark pivot as sorted
+    this.ops.push({ type: 'mark', indices: [pivotFinalIndex], status: BarStatus.SORTED })
 
     return pivotFinalIndex
   }
