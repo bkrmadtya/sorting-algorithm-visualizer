@@ -67,9 +67,14 @@ export const sorting = createSlice({
     changeAlgorithm: (state, { payload }) => {
       state.currentStep = 0
       state.selectedAlgorithm = payload
+      // Reset all bars to UNSORTED before running new algorithm
+      const resetArray = state.initialArray.map(bar => ({
+        ...bar,
+        status: BarStatus.UNSORTED
+      }))
       state.steps = sortArray(
         Algorithm[payload],
-        state.initialArray,
+        resetArray,
         state.colorMode
       )
     },
