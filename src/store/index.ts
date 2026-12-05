@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit'
 
 import sortingReducer from './slice/sorting'
+import themeReducer from './slice/theme'
 
 const store = configureStore({
   reducer: {
-    sorting: sortingReducer
+    sorting: sortingReducer,
+    theme: themeReducer
   }
 })
 
