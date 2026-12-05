@@ -44,7 +44,8 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
   }, [step])
 
   // Calculate container width based on number of bars
-  const containerWidth = step.length * 14 // 14px per bar (10px width + 2px margin + 2px border)
+  const barWidth = isMobileScreen ? 5 : 8
+  const containerWidth = step.length * barWidth
 
   return (
     <div className='barContainer'>
@@ -60,6 +61,7 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
             isMobileScreen={isMobileScreen}
             index={positionMap.get(bar.value) ?? 0}
             animationSpeed={animationSpeed}
+            barWidth={barWidth}
           />
         ))}
       </div>
