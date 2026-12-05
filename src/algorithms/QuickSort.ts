@@ -15,9 +15,8 @@ export default class QuickSort implements IAlgorithm {
     this.steps.push(this.current.map(bar => ({ ...bar })))
   }
 
-  private setStatus(value: number, status: BarStatus): void {
-    const index = this.current.findIndex(bar => bar.value === value)
-    if (index !== -1) {
+  private setStatus(index: number, status: BarStatus): void {
+    if (index >= 0 && index < this.current.length) {
       this.current[index] = { ...this.current[index], status }
     }
   }
@@ -38,9 +37,9 @@ export default class QuickSort implements IAlgorithm {
     this.quickSort(0, arr.length - 1)
 
     // Mark all as sorted at the end
-    this.current.forEach(bar => {
-      bar.status = SORTED
-    })
+    for (let i = 0; i < this.current.length; i++) {
+      this.current[i] = { ...this.current[i], status: SORTED }
+    }
     this.pushStep()
 
     return this.steps
@@ -54,7 +53,7 @@ export default class QuickSort implements IAlgorithm {
     } else if (low === high) {
       // Single element is sorted
       if (this.colorMode) {
-        this.setStatus(this.current[low].value, SORTED)
+        this.setStatus(low, SORTED)
         this.pushStep()
       }
     }
@@ -64,36 +63,32 @@ export default class QuickSort implements IAlgorithm {
     const pivotValue = this.current[high].value
 
     if (this.colorMode) {
-      this.setStatus(pivotValue, PIVOT)
+      this.setStatus(high, PIVOT)
       this.pushStep()
     }
 
     let i = low - 1
 
     for (let j = low; j < high; j++) {
-      const currentValue = this.current[j].value
-
       if (this.colorMode) {
         // Step 1: Mark current element as ACTIVE
-        this.setStatus(currentValue, ACTIVE)
+        this.setStatus(j, ACTIVE)
         this.pushStep()
       }
 
       if (this.current[j].value < pivotValue) {
         i++
-        
-        if (i !== j) {
-          const swapValue = this.current[i].value
 
+        if (i !== j) {
           if (this.colorMode) {
             // Step 2: Show comparison result
-            this.setStatus(currentValue, LESSER)
-            this.setStatus(swapValue, GREATER)
+            this.setStatus(j, LESSER)
+            this.setStatus(i, GREATER)
             this.pushStep()
 
             // Step 3: Mark as SWAPPING
-            this.setStatus(currentValue, SWAPPING)
-            this.setStatus(swapValue, SWAPPING)
+            this.setStatus(j, SWAPPING)
+            this.setStatus(i, SWAPPING)
             this.pushStep()
           }
 
@@ -103,25 +98,25 @@ export default class QuickSort implements IAlgorithm {
 
           if (this.colorMode) {
             // Step 5: Reset
-            this.setStatus(currentValue, UNSORTED)
-            this.setStatus(swapValue, UNSORTED)
+            this.setStatus(i, UNSORTED)
+            this.setStatus(j, UNSORTED)
             this.pushStep()
           }
         } else {
           if (this.colorMode) {
             // No swap needed, just show it's less than pivot
-            this.setStatus(currentValue, LESSER)
+            this.setStatus(j, LESSER)
             this.pushStep()
-            this.setStatus(currentValue, UNSORTED)
+            this.setStatus(j, UNSORTED)
             this.pushStep()
           }
         }
       } else {
         if (this.colorMode) {
           // Show it's greater than or equal to pivot
-          this.setStatus(currentValue, GREATER)
+          this.setStatus(j, GREATER)
           this.pushStep()
-          this.setStatus(currentValue, UNSORTED)
+          this.setStatus(j, UNSORTED)
           this.pushStep()
         }
       }
@@ -129,14 +124,12 @@ export default class QuickSort implements IAlgorithm {
 
     // Place pivot in correct position
     const pivotFinalIndex = i + 1
-    
-    if (pivotFinalIndex !== high) {
-      const swapValue = this.current[pivotFinalIndex].value
 
+    if (pivotFinalIndex !== high) {
       if (this.colorMode) {
         // Mark for swapping
-        this.setStatus(pivotValue, SWAPPING)
-        this.setStatus(swapValue, SWAPPING)
+        this.setStatus(high, SWAPPING)
+        this.setStatus(pivotFinalIndex, SWAPPING)
         this.pushStep()
       }
 
@@ -144,14 +137,16 @@ export default class QuickSort implements IAlgorithm {
       this.pushStep()
 
       if (this.colorMode) {
-        this.setStatus(swapValue, UNSORTED)
+        this.setStatus(pivotFinalIndex, SORTED)
+        this.setStatus(high, UNSORTED)
+        this.pushStep()
       }
-    }
-
-    // Pivot is now sorted
-    if (this.colorMode) {
-      this.setStatus(pivotValue, SORTED)
-      this.pushStep()
+    } else {
+      // Pivot is already in correct position
+      if (this.colorMode) {
+        this.setStatus(high, SORTED)
+        this.pushStep()
+      }
     }
 
     return pivotFinalIndex
