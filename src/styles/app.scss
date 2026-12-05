@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;1,100&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
 
 @import './pages/';
 @import './shared/';
@@ -8,31 +8,80 @@ html {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 :root {
-  // background colors
-  --appBg: hsl(0, 0%, 80%);
-  --navBarBg: hsl(0, 0%, 19%);
-  --mainPanelBg: hsl(0, 0%, 80%);
-  --sidePanelBg: hsl(228, 2%, 46%);
-  --bottomPanelBg: hsl(0, 0%, 80%);
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  
+  // Fonts
+  --font-mono: 'Space Mono', monospace;
+}
 
-  // bar elements colors
-  --SORTED: hsl(206, 80%, 65%); // B
-  --GREATER: hsl(4, 80%, 65%); // R - larger value
-  --PIVOT: hsl(51, 94%, 67%); // Y
-  --ACTIVE: hsl(29, 80%, 65%); // O
-  --LESSER: hsl(152, 49%, 64%); // G - smaller value
-  --SWAPPING: hsl(280, 70%, 60%); // Purple - being swapped
-  --UNSORTED: hsl(0, 0%, 28%);
+// Dark theme - Calculator LCD style (dark greenish-gray background, bright segments)
+[data-theme='dark'] {
+  --bg-primary: #1a1c1e;
+  --bg-secondary: #232628;
+  --bg-tertiary: #2a2d30;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a5aa;
+  --text-muted: #808890;
+  
+  --accent-primary: #7cb587;
+  --accent-secondary: #5a9a68;
+  --accent-glow: rgba(124, 181, 135, 0.3);
+  
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+
+  // Bar status colors - LCD segment colors
+  --SORTED: #7cb587;
+  --GREATER: #e07070;
+  --PIVOT: #d4b85a;
+  --ACTIVE: #d49a5a;
+  --LESSER: #5aafcf;
+  --SWAPPING: #9a7abf;
+  --UNSORTED: #5a6068;
+}
+
+// Light theme - Classic calculator LCD (greenish-yellow background, dark segments)
+[data-theme='light'] {
+  --bg-primary: #c5cba3;
+  --bg-secondary: #b8bf98;
+  --bg-tertiary: #adb58e;
+  --bg-card: rgba(0, 0, 0, 0.08);
+  --bg-card-hover: rgba(0, 0, 0, 0.12);
+  
+  --text-primary: #1a1e14;
+  --text-secondary: #2a3020;
+  --text-muted: #3a4530;
+  
+  --accent-primary: #1a2510;
+  --accent-secondary: #2a3520;
+  --accent-glow: rgba(26, 37, 16, 0.2);
+  
+  --border-subtle: rgba(0, 0, 0, 0.15);
+  --border-hover: rgba(0, 0, 0, 0.25);
+
+  // Bar status colors - saturated colors that stand out on light bg
+  --SORTED: #4a9c2e;
+  --GREATER: #c43c3c;
+  --PIVOT: #b8860b;
+  --ACTIVE: #d2691e;
+  --LESSER: #1e7898;
+  --SWAPPING: #7b3fa0;
+  --UNSORTED: #505848;
 }
 
 #root {
   width: 100vw;
   height: 100vh;
-  background: var(--appBg);
+  background: var(--bg-primary);
 }
 
 .app {
@@ -40,11 +89,11 @@ html {
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background: linear-gradient(
-    109.62deg,
-    rgba(255, 255, 255, 0.42) 0.02%,
-    rgba(255, 255, 255, 0.05) 99.99%
-  );
-  background: var(--appBg);
+  background: var(--bg-primary);
+  transition: background-color var(--transition-normal);
+}
+
+// Utility classes
+.mono {
+  font-family: var(--font-mono);
 }
