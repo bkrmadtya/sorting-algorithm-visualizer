@@ -15,24 +15,10 @@ export default class MergeSort implements IAlgorithm {
     this.steps.push(this.current.map(bar => ({ ...bar })))
   }
 
-  private setStatus(value: number, status: BarStatus): void {
-    const index = this.current.findIndex(bar => bar.value === value)
-    if (index !== -1) {
+  private setStatus(index: number, status: BarStatus): void {
+    if (index >= 0 && index < this.current.length) {
       this.current[index] = { ...this.current[index], status }
     }
-  }
-
-  private getIndex(value: number): number {
-    return this.current.findIndex(bar => bar.value === value)
-  }
-
-  private moveElement(value: number, toIndex: number): void {
-    const fromIndex = this.getIndex(value)
-    if (fromIndex === -1 || fromIndex === toIndex) return
-    
-    const element = this.current[fromIndex]
-    this.current.splice(fromIndex, 1)
-    this.current.splice(toIndex, 0, element)
   }
 
   public sort(arr: Bar[]): Bar[][] {
@@ -40,15 +26,15 @@ export default class MergeSort implements IAlgorithm {
     this.steps = []
     this.pushStep()
     this.pushStep()
-    
+
     this.mergeSort(0, arr.length - 1)
-    
+
     // Mark all as sorted at the end
-    this.current.forEach(bar => {
-      bar.status = SORTED
-    })
+    for (let i = 0; i < this.current.length; i++) {
+      this.current[i] = { ...this.current[i], status: SORTED }
+    }
     this.pushStep()
-    
+
     return this.steps
   }
 
@@ -62,15 +48,15 @@ export default class MergeSort implements IAlgorithm {
   }
 
   private merge(left: number, mid: number, right: number): void {
-    const leftArr: number[] = []
-    const rightArr: number[] = []
+    // Create temporary arrays
+    const leftArr: Bar[] = []
+    const rightArr: Bar[] = []
 
-    // Collect values from left and right subarrays
     for (let i = left; i <= mid; i++) {
-      leftArr.push(this.current[i].value)
+      leftArr.push({ ...this.current[i] })
     }
     for (let i = mid + 1; i <= right; i++) {
-      rightArr.push(this.current[i].value)
+      rightArr.push({ ...this.current[i] })
     }
 
     let i = 0
@@ -78,87 +64,61 @@ export default class MergeSort implements IAlgorithm {
     let k = left
 
     while (i < leftArr.length && j < rightArr.length) {
-      const leftVal = leftArr[i]
-      const rightVal = rightArr[j]
-
       if (this.colorMode) {
-        // Step 1: Mark as ACTIVE
-        this.setStatus(leftVal, ACTIVE)
-        this.setStatus(rightVal, ACTIVE)
-        this.pushStep()
-
-        // Step 2: Show comparison result
-        if (leftVal <= rightVal) {
-          this.setStatus(leftVal, LESSER)
-          this.setStatus(rightVal, GREATER)
-        } else {
-          this.setStatus(leftVal, GREATER)
-          this.setStatus(rightVal, LESSER)
-        }
+        this.setStatus(k, ACTIVE)
         this.pushStep()
       }
 
-      if (leftVal <= rightVal) {
+      if (leftArr[i].value <= rightArr[j].value) {
         if (this.colorMode) {
-          // Step 3: Mark as SWAPPING (the one being moved)
-          this.setStatus(leftVal, SWAPPING)
+          this.setStatus(k, LESSER)
+          this.pushStep()
+          this.setStatus(k, SWAPPING)
           this.pushStep()
         }
 
-        // Move left element to position k
-        this.moveElement(leftVal, k)
+        this.current[k] = { ...leftArr[i], status: UNSORTED }
         this.pushStep()
-
-        if (this.colorMode) {
-          // Reset status
-          this.setStatus(leftVal, UNSORTED)
-          this.setStatus(rightVal, UNSORTED)
-          this.pushStep()
-        }
-
         i++
       } else {
         if (this.colorMode) {
-          // Step 3: Mark as SWAPPING (the one being moved)
-          this.setStatus(rightVal, SWAPPING)
+          this.setStatus(k, GREATER)
+          this.pushStep()
+          this.setStatus(k, SWAPPING)
           this.pushStep()
         }
 
-        // Move right element to position k
-        this.moveElement(rightVal, k)
+        this.current[k] = { ...rightArr[j], status: UNSORTED }
         this.pushStep()
-
-        if (this.colorMode) {
-          // Reset status
-          this.setStatus(leftVal, UNSORTED)
-          this.setStatus(rightVal, UNSORTED)
-          this.pushStep()
-        }
-
         j++
       }
       k++
     }
 
-    // Remaining elements are already in place, just mark them if in color mode
     while (i < leftArr.length) {
       if (this.colorMode) {
-        this.setStatus(leftArr[i], ACTIVE)
+        this.setStatus(k, ACTIVE)
         this.pushStep()
-        this.setStatus(leftArr[i], UNSORTED)
+        this.setStatus(k, SWAPPING)
         this.pushStep()
       }
+
+      this.current[k] = { ...leftArr[i], status: UNSORTED }
+      this.pushStep()
       i++
       k++
     }
 
     while (j < rightArr.length) {
       if (this.colorMode) {
-        this.setStatus(rightArr[j], ACTIVE)
+        this.setStatus(k, ACTIVE)
         this.pushStep()
-        this.setStatus(rightArr[j], UNSORTED)
+        this.setStatus(k, SWAPPING)
         this.pushStep()
       }
+
+      this.current[k] = { ...rightArr[j], status: UNSORTED }
+      this.pushStep()
       j++
       k++
     }
