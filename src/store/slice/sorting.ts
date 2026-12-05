@@ -5,7 +5,8 @@ import {
   Bar,
   BarStatus,
   ISortingAlgorithm,
-  randomArrayGenerator
+  randomArrayGenerator,
+  expandOperationsToFrames
 } from '@/utils'
 import { BubbleSort, MergeSort, QuickSort } from '@/algorithms'
 
@@ -32,8 +33,8 @@ const defaultAlgorithm = 'Bubble Sort'
 const defaultColorMode = true
 
 const initialRandomArray = [...randomArrayGenerator(defaultArraySize)]
-const initialAlgorithm = new Algorithm[defaultAlgorithm](defaultColorMode)
-const initialSteps = initialAlgorithm.sort(initialRandomArray)
+const initialOperations = new Algorithm[defaultAlgorithm]().sort(initialRandomArray)
+const initialSteps = expandOperationsToFrames(initialRandomArray, initialOperations, defaultColorMode)
 
 const initialState: AlgorithmState = {
   animationSpeed: defaultAnimationSpeed,
@@ -55,7 +56,7 @@ export const sorting = createSlice({
       state.arraySize = payload
       state.currentStep = 0
       state.initialArray = randomArray
-      state.steps = sortArray(
+      state.steps = generateSteps(
         Algorithm[state.selectedAlgorithm],
         randomArray,
         state.colorMode
@@ -72,7 +73,7 @@ export const sorting = createSlice({
         ...bar,
         status: BarStatus.UNSORTED
       }))
-      state.steps = sortArray(
+      state.steps = generateSteps(
         Algorithm[payload],
         resetArray,
         state.colorMode
@@ -83,7 +84,7 @@ export const sorting = createSlice({
       const randomArray = [...randomArrayGenerator(state.arraySize)]
       state.initialArray = randomArray
       state.currentStep = 0
-      state.steps = sortArray(
+      state.steps = generateSteps(
         Algorithm[state.selectedAlgorithm],
         randomArray,
         state.colorMode
@@ -103,7 +104,7 @@ export const sorting = createSlice({
       const randomArray = [...randomArrayGenerator(state.arraySize)]
       state.initialArray = randomArray
       state.currentStep = 0
-      state.steps = sortArray(
+      state.steps = generateSteps(
         Algorithm[state.selectedAlgorithm],
         randomArray,
         state.colorMode
@@ -125,12 +126,13 @@ export const {
 
 export default sorting.reducer
 
-const sortArray = (
+const generateSteps = (
   algorithm: ISortingAlgorithm,
   randomArray: Bar[],
   colorMode: boolean
 ): Bar[][] => {
-  return new algorithm(colorMode).sort(randomArray)
+  const operations = new algorithm().sort(randomArray)
+  return expandOperationsToFrames(randomArray, operations, colorMode)
 }
 
 export const getActiveElements = ({ sorting }: RootState): string =>
