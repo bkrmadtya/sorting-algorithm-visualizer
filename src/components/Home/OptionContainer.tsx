@@ -1,6 +1,5 @@
-import { FC, ReactEventHandler, useCallback, useMemo } from 'react'
+import { FC, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { ActionCreatorWithPayload } from '@reduxjs/toolkit/dist/createAction'
 
 import {
   changeAlgorithm,
@@ -10,110 +9,95 @@ import {
 } from '@/store/slice/sorting'
 import { RootState } from '@/store'
 
-import { Dropdown } from '@/components/shared'
+import { Dropdown, RangeSlider, Toggle } from '@/components/shared'
 
-const SizeOption = 'Size'
-const AlgorithmOption = 'Algorithm'
-const ModeOption = 'Color Mode'
-const SpeedOption = 'Speed'
+// Continuous speed: 1x to 10x
+// 1x = 200ms delay, 10x = 20ms delay
+const BASE_DELAY = 200
 
-const getMenuOptions = (allAlgorithms: string[]) => [
-  {
-    name: AlgorithmOption,
-    value: allAlgorithms.map(al => ({ key: al, value: al }))
-  },
-  {
-    name: SizeOption,
-    value: [
-      {
-        key: '10',
-        value: '10'
-      },
-      {
-        key: '25',
-        value: '25'
-      },
-      {
-        key: '35',
-        value: '35'
-      }
-    ]
-  },
-  {
-    name: SpeedOption,
-    value: [
-      {
-        key: '0.5x',
-        value: '400'
-      },
-      {
-        key: '1x',
-        value: '200'
-      },
-      {
-        key: '2x',
-        value: '100'
-      },
-      {
-        key: '4x',
-        value: '50'
-      }
-    ]
-  },
-  {
-    name: ModeOption,
-    value: [
-      {
-        key: 'On',
-        value: true.toString()
-      },
-      {
-        key: 'Off',
-        value: false.toString()
-      }
-    ]
-  }
-]
+const speedMultiplierToMs = (multiplier: number): number => {
+  return Math.round(BASE_DELAY / multiplier)
+}
 
-const OptionHandlerMap: {
-  [key: string]: ActionCreatorWithPayload<any, string>
-} = {
-  [SizeOption]: changeArraySize,
-  [AlgorithmOption]: changeAlgorithm,
-  [ModeOption]: changeColorMode,
-  [SpeedOption]: changeAnimationSpeed
+const msToSpeedMultiplier = (ms: number): number => {
+  return Math.round(BASE_DELAY / ms)
+}
+
+const getSpeedLabel = (ms: number): string => {
+  const multiplier = BASE_DELAY / ms
+  return `${Math.round(multiplier)}x`
 }
 
 const OptionContainer: FC = () => {
-  const { allAlgorithms } = useSelector((state: RootState) => state.sorting)
+  const {
+    allAlgorithms,
+    selectedAlgorithm,
+    arraySize,
+    animationSpeed,
+    colorMode
+  } = useSelector((state: RootState) => state.sorting)
   const dispatch = useDispatch()
 
-  const handleChangeEvent: ReactEventHandler<HTMLSelectElement> = useCallback(
-    event => {
-      const { name, value } = event.currentTarget
-      dispatch(OptionHandlerMap[name](value))
+  const handleAlgorithmChange = useCallback(
+    (event: React.ChangeEvent<HTMLSelectElement>) => {
+      dispatch(changeAlgorithm(event.target.value))
     },
     [dispatch]
   )
 
-  const options = useMemo(() => {
-    return getMenuOptions(allAlgorithms)
-  }, [allAlgorithms])
+  const handleSizeChange = useCallback(
+    (value: number) => {
+      dispatch(changeArraySize(value))
+    },
+    [dispatch]
+  )
 
-  return useMemo(() => {
-    return (
-      <div className='optionContainer'>
-        {options.map(({ name, value }) => (
-          <Dropdown
-            name={name}
-            options={value}
-            onChange={handleChangeEvent}
-            value={value[1].value}
-          />
-        ))}
-      </div>
-    )
-  }, [handleChangeEvent, options])
+  const handleSpeedChange = useCallback(
+    (multiplier: number) => {
+      dispatch(changeAnimationSpeed(speedMultiplierToMs(multiplier)))
+    },
+    [dispatch]
+  )
+
+  const handleColorModeChange = useCallback(
+    (checked: boolean) => {
+      dispatch(changeColorMode(checked.toString()))
+    },
+    [dispatch]
+  )
+
+  return (
+    <div className='optionContainer'>
+      <Dropdown
+        name='Algorithm'
+        options={allAlgorithms.map(algo => ({ key: algo, value: algo }))}
+        onChange={handleAlgorithmChange}
+        value={selectedAlgorithm}
+      />
+      <RangeSlider
+        label='Size'
+        value={arraySize}
+        min={5}
+        max={50}
+        step={5}
+        onChange={handleSizeChange}
+      />
+      <RangeSlider
+        label='Speed'
+        value={msToSpeedMultiplier(animationSpeed)}
+        min={1}
+        max={50}
+        step={1}
+        onChange={handleSpeedChange}
+        displayValue={getSpeedLabel(animationSpeed)}
+      />
+      <Toggle
+        label='Colors'
+        checked={colorMode}
+        onChange={handleColorModeChange}
+      />
+    </div>
+  )
 }
 
 export default OptionContainer
