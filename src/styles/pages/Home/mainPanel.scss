@@ -1,131 +1,124 @@
 .mainPanel {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  grid-template-areas:
-    'optionContainer optionContainer optionContainer optionContainer optionContainer optionContainer optionContainer'
-    '. barContainer barContainer barContainer barContainer barContainer .'
-    '. barContainer barContainer barContainer barContainer barContainer .'
-    '. barContainer barContainer barContainer barContainer barContainer .'
-    '. barContainer barContainer barContainer barContainer barContainer .'
-    '. barContainer barContainer barContainer barContainer barContainer .'
-    'controls controls controls controls controls controls controls'
-    'legend legend legend legend legend legend legend'
-    '. . . . . . .';
-  padding: 20px;
-  text-align: justify;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  gap: 20px;
 
-  & .optionContainer {
-    grid-area: optionContainer;
-    align-self: center;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+  @media screen and (max-width: 768px) {
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 
-  & .barContainer {
-    grid-area: barContainer;
-    align-self: end;
-    height: 300px;
+  .optionContainer {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 8px 0;
+    flex-shrink: 0;
+
+    @media screen and (max-width: 768px) {
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+  }
+
+  .barContainer {
+    flex: 1;
+    display: flex;
     justify-content: center;
     align-items: flex-end;
+    overflow: hidden;
 
     &__inner {
       position: relative;
       display: flex;
       align-items: flex-end;
-    }
-
-    .bar {
-      width: 10px;
-      margin: 0 1px;
-      opacity: 1;
-      color: white;
-      border: 1px solid rgb(255, 255, 255);
-      border-radius: 2px;
-      box-shadow: 4px 4px 10px 2px rgba(128, 128, 128, 0.64);
-      bottom: 0;
+      justify-content: center;
+      height: 100%;
     }
   }
 
-  & .controls {
-    grid-area: controls;
-    align-self: end;
+  .controls {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    padding: 10px;
+    gap: 8px;
+    flex-shrink: 0;
 
-    & button {
-      font-size: 12px;
-      min-width: 80px;
-      margin: 10px;
-      padding: 10px;
-      border: none;
-      background: rgb(239, 239, 239);
-      box-shadow: 4px 4px 10px 2px rgba(128, 128, 128, 0.64);
-      border-radius: 2px;
-      @media screen and (max-width: 768px) {
-        font-size: 11px;
-        min-width: 50px;
-        margin: 5px;
-        padding: 5px;
-      }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
 
       &:hover {
-        opacity: 0.9;
+        color: var(--text-primary);
+        border-color: var(--text-secondary);
       }
 
       &:active {
-        opacity: 0.7;
+        transform: scale(0.95);
+      }
+
+      @media screen and (max-width: 768px) {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
       }
     }
   }
 
-  & .legendContainer {
-    grid-area: legend;
-    align-self: center;
+  .legendContainer {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    gap: 20px;
+    padding: 8px;
+    flex-shrink: 0;
 
     &__header {
-      font-size: 16px;
-      margin-right: 10px;
+      display: none;
     }
 
-    & .legend {
+    .legend {
       display: flex;
       flex-direction: row;
       align-items: center;
-      font-size: 12px;
-      margin: 5px;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
 
       &__color {
-        height: 18px;
-        width: 18px;
-        border: 1px solid white;
-        border-radius: 3px;
-        margin-right: 10px;
-        box-shadow: 0px 0px 10px 2px rgba(128, 128, 128, 0.64);
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
       }
     }
 
     @media screen and (max-width: 768px) {
-      &__header {
-        font-size: 14px;
-      }
+      flex-wrap: wrap;
+      gap: 12px;
 
-      & .legend {
-        font-size: 10px;
-        margin: 3px;
+      .legend {
+        font-size: 8px;
 
         &__color {
-          height: 16px;
-          width: 16px;
+          width: 6px;
+          height: 6px;
         }
       }
     }

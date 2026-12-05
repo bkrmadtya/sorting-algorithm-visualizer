@@ -17,11 +17,21 @@ const Controls: FC<IProps> = ({
 }: IProps) => {
   return (
     <div className='controls'>
-      <button onClick={sort}>Sort</button>
-      <button onClick={pause}>Pause</button>
-      <button onClick={reset}>Reset</button>
-      <button onClick={previousStep}>Previous Step</button>
-      <button onClick={nextStep}>Next Step</button>
+      <button onClick={previousStep} title='Previous Step'>
+        ⏮
+      </button>
+      <button onClick={sort} title='Play'>
+        ▶
+      </button>
+      <button onClick={pause} title='Pause'>
+        ⏸
+      </button>
+      <button onClick={nextStep} title='Next Step'>
+        ⏭
+      </button>
+      <button onClick={reset} title='Reset'>
+        ↻
+      </button>
     </div>
   )
 }

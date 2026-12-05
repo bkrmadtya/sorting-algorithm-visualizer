@@ -1,17 +1,15 @@
-@import './bottomPanel.scss';
 @import './mainPanel.scss';
-@import './sidePanel.scss';
 
 .home {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   height: 100%;
   width: 100%;
-  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
 
-  .rightPanel {
-    flex: 6;
-    display: flex;
-    flex-direction: column;
+  @media screen and (max-width: 768px) {
+    padding: 16px;
   }
 }
