@@ -26,10 +26,10 @@ interface AlgorithmState {
   colorMode: boolean
 }
 
-const defaultArraySize = 25
+const defaultArraySize = 20
 const defaultAnimationSpeed = 200
-const defaultAlgorithm = 'Merge Sort'
-const defaultColorMode = false
+const defaultAlgorithm = 'Bubble Sort'
+const defaultColorMode = true
 
 const initialRandomArray = [...randomArrayGenerator(defaultArraySize)]
 const initialAlgorithm = new Algorithm[defaultAlgorithm](defaultColorMode)
