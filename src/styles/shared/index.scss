@@ -1,5 +1,7 @@
 @import './navbar.scss';
 @import './dropdown.scss';
+@import './rangeSlider.scss';
+@import './toggle.scss';
 @import './modal.scss';
 
 a {
@@ -9,8 +11,9 @@ a {
 
 .panelHeader {
   font-style: normal;
-  font-weight: bold;
-  font-size: 16px;
-  line-height: 16px;
-  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 16px;
 }
