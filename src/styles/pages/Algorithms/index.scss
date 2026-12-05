@@ -3,25 +3,14 @@
 
 .algorithmsPage {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-areas:
-    'side main main main main'
-    'side main main main main'
-    'side main main main main'
-    'side main main main main'
-    'side main main main main';
+  grid-template-columns: 240px 1fr;
+  grid-template-areas: 'side main';
   height: 100%;
   width: 100%;
   overflow: hidden;
-  scroll-behavior: smooth;
 
   @media screen and (max-width: 768px) {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      'main'
-      'main'
-      'main'
-      'main'
-      'main';
+    grid-template-areas: 'main';
   }
 }

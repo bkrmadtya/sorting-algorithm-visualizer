@@ -1,28 +1,37 @@
 .sideMenu {
   grid-area: side;
-  background-color: var(--sidePanelBg);
-  color: hsl(0, 2%, 91%);
-  font-size: 16px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  padding: 24px 0;
 
   .panelHeader {
-    font-weight: bolder;
-    padding: 40px 20px 0 40px;
+    padding: 0 24px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
 
   .contentLink {
-    padding: 20px 40px;
-    border-bottom: 1px solid var(--mainPanelBg);
+    display: block;
+    padding: 12px 24px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border-left: 2px solid transparent;
+    transition: all var(--transition-fast);
 
     &:hover {
-      cursor: pointer;
-      background-color: #ababab;
-      color: black;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-left-color: var(--accent-primary);
     }
   }
 
   .selectedTab {
-    background-color: var(--mainPanelBg);
-    color: black;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border-left-color: var(--accent-primary);
   }
 
   @media screen and (max-width: 768px) {
