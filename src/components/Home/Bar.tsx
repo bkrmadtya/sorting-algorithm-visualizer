@@ -20,6 +20,10 @@ const Bar: FC<IProps> = ({
   // Bar width (10px) + margin (1px * 2) + border (1px * 2) = 14px per bar
   const barWidth = 14
 
+  // Lift bars up when they're being swapped
+  const isLifted = status === BarStatus.SWAPPING
+  const liftHeight = isMobileScreen ? 15 : 25
+
   // Transition takes 70% of the step interval, leaving 30% pause between steps
   const transitionDuration = Math.max(animationSpeed * 0.7, 200)
 
@@ -28,7 +32,7 @@ const Bar: FC<IProps> = ({
     backgroundColor: `var(--${status})`,
     position: 'absolute',
     left: 0,
-    transform: `translateX(${index * barWidth}px)`,
+    transform: `translateX(${index * barWidth}px) translateY(${isLifted ? -liftHeight : 0}px)`,
     transition: `transform ${transitionDuration}ms ease-in-out, background-color ${transitionDuration * 0.5}ms ease`
   }
 

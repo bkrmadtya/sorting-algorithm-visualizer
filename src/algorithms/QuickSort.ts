@@ -1,152 +1,159 @@
-import {
-  IAlgorithm,
-  changeStatusOfElement,
-  swapElements,
-  Bar,
-  BarStatus,
-  Steps
-} from '@/utils'
+import { IAlgorithm, Bar, BarStatus } from '@/utils'
 
-const { ACTIVE, SORTED, UNSORTED, PIVOT } = BarStatus
+const { ACTIVE, SORTED, UNSORTED, PIVOT, GREATER, LESSER, SWAPPING } = BarStatus
 
 export default class QuickSort implements IAlgorithm {
-  private steps!: Steps
+  private steps: Bar[][] = []
   private colorMode: boolean
+  private current: Bar[] = []
 
   constructor(colorMode: boolean) {
     this.colorMode = colorMode
   }
 
+  private pushStep(): void {
+    this.steps.push(this.current.map(bar => ({ ...bar })))
+  }
+
+  private setStatus(value: number, status: BarStatus): void {
+    const index = this.current.findIndex(bar => bar.value === value)
+    if (index !== -1) {
+      this.current[index] = { ...this.current[index], status }
+    }
+  }
+
+  private swap(index1: number, index2: number): void {
+    if (index1 === index2) return
+    const temp = this.current[index1]
+    this.current[index1] = this.current[index2]
+    this.current[index2] = temp
+  }
+
   public sort(arr: Bar[]): Bar[][] {
-    this.steps = new Steps(arr)
-    this.quickSort(this.steps.getLastStep(), 0, arr.length - 1)
-    return [
-      ...this.steps.getSteps(),
-      this.steps.getLastStep().map(i => {
-        i.status = BarStatus.SORTED
-        return i
-      })
-    ]
+    this.current = arr.map(bar => ({ ...bar }))
+    this.steps = []
+    this.pushStep()
+    this.pushStep()
+
+    this.quickSort(0, arr.length - 1)
+
+    // Mark all as sorted at the end
+    this.current.forEach(bar => {
+      bar.status = SORTED
+    })
+    this.pushStep()
+
+    return this.steps
   }
 
-  private quickSort(items: Bar[], left: number, right: number) {
-    let index
-    if (left < right) {
-      index = this.partition(this.steps.getLastStep(), left, right)
-      this.quickSort(this.steps.getLastStep(), left, index - 1)
-      this.quickSort(this.steps.getLastStep(), index, right)
-    }
-    return items
-  }
-
-  private partition(items: Bar[], left: number, right: number): number {
-    const initialLeft = left
-    const initialRight = right
-    const pivot = items[Math.floor((right + left) / 2)]
-    if (this.colorMode) {
-      changeStatusOfElement(this.steps.getSteps(), pivot, PIVOT)
-    }
-
-    while (left <= right) {
+  private quickSort(low: number, high: number): void {
+    if (low < high) {
+      const pivotIndex = this.partition(low, high)
+      this.quickSort(low, pivotIndex - 1)
+      this.quickSort(pivotIndex + 1, high)
+    } else if (low === high) {
+      // Single element is sorted
       if (this.colorMode) {
-        changeStatusOfElement(this.steps.getSteps(), items[left], ACTIVE)
-        changeStatusOfElement(this.steps.getSteps(), items[right], ACTIVE)
+        this.setStatus(this.current[low].value, SORTED)
+        this.pushStep()
+      }
+    }
+  }
+
+  private partition(low: number, high: number): number {
+    const pivotValue = this.current[high].value
+
+    if (this.colorMode) {
+      this.setStatus(pivotValue, PIVOT)
+      this.pushStep()
+    }
+
+    let i = low - 1
+
+    for (let j = low; j < high; j++) {
+      const currentValue = this.current[j].value
+
+      if (this.colorMode) {
+        // Step 1: Mark current element as ACTIVE
+        this.setStatus(currentValue, ACTIVE)
+        this.pushStep()
       }
 
-      while (items[left].value < pivot.value) {
-        if (this.colorMode) {
-          this.makePreviousEleUnsorted(items[left - 1], initialLeft, left)
-          changeStatusOfElement(this.steps.getSteps(), items[left], ACTIVE)
-          this.steps.addStep()
+      if (this.current[j].value < pivotValue) {
+        i++
+        
+        if (i !== j) {
+          const swapValue = this.current[i].value
+
+          if (this.colorMode) {
+            // Step 2: Show comparison result
+            this.setStatus(currentValue, LESSER)
+            this.setStatus(swapValue, GREATER)
+            this.pushStep()
+
+            // Step 3: Mark as SWAPPING
+            this.setStatus(currentValue, SWAPPING)
+            this.setStatus(swapValue, SWAPPING)
+            this.pushStep()
+          }
+
+          // Step 4: Swap
+          this.swap(i, j)
+          this.pushStep()
+
+          if (this.colorMode) {
+            // Step 5: Reset
+            this.setStatus(currentValue, UNSORTED)
+            this.setStatus(swapValue, UNSORTED)
+            this.pushStep()
+          }
+        } else {
+          if (this.colorMode) {
+            // No swap needed, just show it's less than pivot
+            this.setStatus(currentValue, LESSER)
+            this.pushStep()
+            this.setStatus(currentValue, UNSORTED)
+            this.pushStep()
+          }
         }
-        left++
-      }
-
-      while (items[right].value > pivot.value) {
-        if (this.colorMode) {
-          this.makePreviousEleUnsorted(items[right + 1], initialRight, right)
-          changeStatusOfElement(this.steps.getSteps(), items[right], ACTIVE)
-          this.steps.addStep()
-        }
-        right--
-      }
-
-      if (left <= right) {
-        if (this.colorMode) {
-          this.makePreviousEleUnsorted(items[left - 1], initialLeft, left)
-          this.makePreviousEleUnsorted(items[right + 1], initialRight, right)
-
-          changeStatusOfElement(this.steps.getSteps(), items[left], ACTIVE)
-          changeStatusOfElement(this.steps.getSteps(), items[right], ACTIVE)
-        }
-
-        items = this.steps.getLastStep()
-        items = swapElements(
-          [...this.steps.getLastStep()],
-          this.steps.getLastStep()[left],
-          this.steps.getLastStep()[right]
-        )
-        this.steps.addStep(items)
-        this.steps.addStep()
-
-        left++
-        right--
-      }
-
-      /**
-       * Make element status 'SORTED'
-       * @conditions
-       * - If the sub array under partition has length 2 or less
-       * - And the left and right pointer is not out of array index bound
-       * - And left pointer is greater than right pointer then the element is SORTED
-       *
-       */
-
-      if (
-        initialRight - initialLeft <= 2 &&
-        this.ifIndicesAreOutOfBound(left, right) &&
-        left > right
-      ) {
-        changeStatusOfElement(this.steps.getSteps(), items[left], SORTED)
-        changeStatusOfElement(this.steps.getSteps(), items[right], SORTED)
       } else {
-        this.makePreviousEleUnsorted(items[left - 1], initialLeft, left)
-        this.makePreviousEleUnsorted(items[right + 1], initialRight, right)
+        if (this.colorMode) {
+          // Show it's greater than or equal to pivot
+          this.setStatus(currentValue, GREATER)
+          this.pushStep()
+          this.setStatus(currentValue, UNSORTED)
+          this.pushStep()
+        }
       }
     }
 
-    /**
-     * Make pivot status SORTED
-     * @condition
-     * - If the sub array under partition has length 2 or less then the pivot after the loop will be sorted
-     */
-    this.steps.addStep()
-    if (initialRight - initialLeft <= 3) {
-      changeStatusOfElement(this.steps.getSteps(), pivot, SORTED)
-    } else {
-      changeStatusOfElement(this.steps.getSteps(), pivot, UNSORTED)
-    }
-    // return left
-    return Math.max(left, right)
-  }
+    // Place pivot in correct position
+    const pivotFinalIndex = i + 1
+    
+    if (pivotFinalIndex !== high) {
+      const swapValue = this.current[pivotFinalIndex].value
 
-  private makePreviousEleUnsorted(
-    ele: Bar,
-    initialIndex: number,
-    currentIndex: number
-  ): void {
-    // if the element is the first element there is no previous element
-    if (initialIndex !== currentIndex) {
-      changeStatusOfElement(this.steps.getSteps(), ele, UNSORTED)
-    }
-  }
+      if (this.colorMode) {
+        // Mark for swapping
+        this.setStatus(pivotValue, SWAPPING)
+        this.setStatus(swapValue, SWAPPING)
+        this.pushStep()
+      }
 
-  private ifIndicesAreOutOfBound(left: number, right: number): boolean {
-    return (
-      left >= 0 &&
-      left < this.steps.getLastStep().length &&
-      right >= 0 &&
-      right < this.steps.getLastStep().length
-    )
+      this.swap(pivotFinalIndex, high)
+      this.pushStep()
+
+      if (this.colorMode) {
+        this.setStatus(swapValue, UNSORTED)
+      }
+    }
+
+    // Pivot is now sorted
+    if (this.colorMode) {
+      this.setStatus(pivotValue, SORTED)
+      this.pushStep()
+    }
+
+    return pivotFinalIndex
   }
 }

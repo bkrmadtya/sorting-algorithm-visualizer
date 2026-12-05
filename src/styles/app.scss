@@ -21,10 +21,11 @@ html {
 
   // bar elements colors
   --SORTED: hsl(206, 80%, 65%); // B
-  --GREATER: hsl(152, 49%, 64%); // G
+  --GREATER: hsl(4, 80%, 65%); // R - larger value
   --PIVOT: hsl(51, 94%, 67%); // Y
   --ACTIVE: hsl(29, 80%, 65%); // O
-  --LESSER: hsl(4, 80%, 65%); // R
+  --LESSER: hsl(152, 49%, 64%); // G - smaller value
+  --SWAPPING: hsl(280, 70%, 60%); // Purple - being swapped
   --UNSORTED: hsl(0, 0%, 28%);
 }
 
