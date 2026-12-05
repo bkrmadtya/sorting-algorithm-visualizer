@@ -1,0 +1,91 @@
+.rangeSlider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  &__input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 2px;
+    background: var(--border-subtle);
+    border-radius: 1px;
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+
+      &:hover {
+        background: var(--text-primary);
+      }
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      background: var(--text-secondary);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  }
+
+  &__value {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    min-width: 28px;
+    text-align: right;
+  }
+
+  @media screen and (max-width: 768px) {
+    gap: 8px;
+
+    &__label {
+      font-size: 9px;
+    }
+
+    &__input {
+      width: 60px;
+
+      &::-webkit-slider-thumb {
+        width: 10px;
+        height: 10px;
+      }
+
+      &::-moz-range-thumb {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    &__value {
+      font-size: 10px;
+    }
+  }
+}
