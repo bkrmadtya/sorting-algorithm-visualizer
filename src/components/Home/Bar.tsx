@@ -1,4 +1,4 @@
-import { FC, memo } from 'react'
+import { FC } from 'react'
 
 import { BarStatus } from '@/utils'
 
@@ -39,7 +39,6 @@ const Bar: FC<IProps> = ({
     bottom: 0,
     width: barThickness,
     height: value * (isMobileScreen ? 1.5 : 2),
-    // backgroundColor: `var(--${status})`,
     background: `repeating-linear-gradient(
       to top,
       var(--${status}) 0px,
@@ -58,4 +57,4 @@ const Bar: FC<IProps> = ({
   return <div className='bar' style={barStyle} />
 }
 
-export default memo(Bar)
+export default Bar
