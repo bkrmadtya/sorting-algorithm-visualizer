@@ -1,40 +1,98 @@
 .navbar {
   width: 100%;
-  padding: 20px 40px;
-  align-self: flex-start;
+  padding: 0 32px;
+  height: 56px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  background-color: #1ce0ed;
-  background-color: var(--navBarBg);
-
-  & * {
-    color: white;
-    font-weight: bold;
-    font-size: 13px;
-    line-height: 15px;
-    letter-spacing: 0.1em;
-  }
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
 
   &__header {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    
+    a {
+      font-family: var(--font-mono);
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--text-primary);
+      }
+    }
   }
 
   &__content {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-end;
-    & * {
-      margin-left: 25px;
+    height: 100%;
+    gap: 24px;
+
+    a {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  &__theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
   }
 
   @media screen and (max-width: 768px) {
-    padding: 10px 20px;
-    & * {
-      font-size: 10px;
+    padding: 0 16px;
+    height: 48px;
+
+    &__header a {
+      font-size: 12px;
+    }
+
+    &__content {
+      gap: 16px;
+
+      a {
+        font-size: 10px;
+      }
+    }
+
+    &__theme-toggle {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
     }
   }
 }
