@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
-import { Bar } from '@/utils'
+import { Bar, BarStatus } from '@/utils'
 import { RootState } from '@/store'
 
 import BarComponent from './Bar'
@@ -33,6 +33,10 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
   const barWidth = isMobileScreen ? 5 : 8
   const containerWidth = step.length * barWidth
 
+  // The greater of the two swapping bars moves up, the lesser one moves down
+  const swapping = step.filter(bar => bar.status === BarStatus.SWAPPING)
+  const greaterSwapValue = Math.max(...swapping.map(bar => bar.value))
+
   return (
     <div className='barContainer'>
       <div
@@ -52,6 +56,10 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
               key={bar.value}
               value={bar.value}
               status={bar.status}
+              isLesserSwap={
+                bar.status === BarStatus.SWAPPING &&
+                bar.value < greaterSwapValue
+              }
               isMobileScreen={isMobileScreen}
               index={index}
               animationSpeed={animationSpeed}

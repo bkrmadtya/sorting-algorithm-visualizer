@@ -5,6 +5,7 @@ import { BarStatus } from '@/utils'
 interface IProps {
   value: number
   status: BarStatus
+  isLesserSwap: boolean
   isMobileScreen: boolean
   index: number
   animationSpeed: number
@@ -14,6 +15,7 @@ interface IProps {
 const Bar: FC<IProps> = ({
   value,
   status,
+  isLesserSwap,
   isMobileScreen,
   index,
   animationSpeed,
@@ -22,9 +24,10 @@ const Bar: FC<IProps> = ({
   // Bar thickness (the actual visible width of the bar)
   const barThickness = isMobileScreen ? 4 : 6
 
-  // Lift bars up when they're being swapped
-  const isLifted = status === BarStatus.SWAPPING
+  // While swapping, the greater bar moves up and the lesser bar moves down
   const liftHeight = isMobileScreen ? 6 : 20
+  const offsetY =
+    status !== BarStatus.SWAPPING ? 0 : isLesserSwap ? liftHeight : -liftHeight
 
   // Transition takes 70% of the step interval, leaving 30% pause between steps
   const transitionDuration = Math.max(animationSpeed * 0.7, 50)
@@ -36,7 +39,9 @@ const Bar: FC<IProps> = ({
   const barStyle: React.CSSProperties = {
     position: 'absolute',
     left: 0,
-    bottom: 0,
+    // Baseline sits liftHeight above the container so a lesser bar moving
+    // down is not clipped by the container's overflow: hidden
+    bottom: liftHeight,
     width: barThickness,
     height: value * (isMobileScreen ? 1.5 : 2),
     background: `repeating-linear-gradient(
@@ -46,9 +51,7 @@ const Bar: FC<IProps> = ({
       transparent ${segmentSize - gapSize}px,
       transparent ${segmentSize}px
     )`,
-    transform: `translateX(${index * barWidth}px) translateY(${
-      isLifted ? -liftHeight : 0
-    }px)`,
+    transform: `translateX(${index * barWidth}px) translateY(${offsetY}px)`,
     transition: `transform ${transitionDuration}ms ease-in-out, background ${
       transitionDuration * 0.5
     }ms ease`
