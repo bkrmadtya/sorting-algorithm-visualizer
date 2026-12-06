@@ -6,8 +6,7 @@ import { RootState } from '@/store'
 import {
   goToNextStep,
   goToPreviousStep,
-  resetSorting,
-  getSortingStatus
+  resetSorting
 } from '@/store/slice/sorting'
 
 type IState = ReturnType<typeof setTimeout>[]
@@ -15,6 +14,7 @@ type IState = ReturnType<typeof setTimeout>[]
 const useSort = (): {
   currentStep: number
   steps: Bar[][]
+  isPlaying: boolean
   sort: () => void
   reset: () => void
   pause: () => void
@@ -25,7 +25,8 @@ const useSort = (): {
   const { animationSpeed, currentStep, steps, arraySize } = useSelector(
     (state: RootState) => state.sorting
   )
-  const status = useSelector(getSortingStatus)
+  // Playing while timers are scheduled and the last frame hasn't been reached
+  const isPlaying = timeouts.length > 0 && currentStep < steps.length - 1
   const dispatch = useDispatch()
 
   const pause = (): void => {
@@ -41,7 +42,8 @@ const useSort = (): {
   }, [steps, arraySize])
 
   useEffect(() => {
-    if (status === 'SORTING') {
+    // Re-schedule with the new speed only if currently playing
+    if (isPlaying) {
       sort()
     }
     return () => {
@@ -83,7 +85,15 @@ const useSort = (): {
     dispatch(goToNextStep())
   }
 
-  return { currentStep, steps, sort, pause, reset, previousStep, nextStep }
+  return {
+    currentStep,
+    steps,
+    isPlaying,
+    sort, pause,
+    reset,
+    previousStep,
+    nextStep
+  }
 }
 
 export default useSort

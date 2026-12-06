@@ -1,6 +1,7 @@
 import { FC } from 'react'
 
 interface IProps {
+  isPlaying: boolean
   sort: () => void
   pause: () => void
   reset: () => void
@@ -9,6 +10,7 @@ interface IProps {
 }
 
 const Controls: FC<IProps> = ({
+  isPlaying,
   sort,
   pause,
   reset,
@@ -20,11 +22,12 @@ const Controls: FC<IProps> = ({
       <button onClick={previousStep} title='Previous Step'>
         ⏮
       </button>
-      <button onClick={sort} title='Play'>
-        ▶
-      </button>
-      <button onClick={pause} title='Pause'>
-        ⏸
+      <button
+        onClick={isPlaying ? pause : sort}
+        title={isPlaying ? 'Pause' : 'Play'}
+        aria-label={isPlaying ? 'Pause' : 'Play'}
+      >
+        {isPlaying ? '⏸' : '▶'}
       </button>
       <button onClick={nextStep} title='Next Step'>
         ⏭
