@@ -39,17 +39,25 @@ const BarContainer: FC<IProps> = ({ step }: IProps) => {
         className='barContainer__inner'
         style={{ width: containerWidth, position: 'relative', height: '100%' }}
       >
-        {step.map((bar, index) => (
-          <BarComponent
-            key={`${bar.value}-${index}`}
-            value={bar.value}
-            status={bar.status}
-            isMobileScreen={isMobileScreen}
-            index={index}
-            animationSpeed={animationSpeed}
-            barWidth={barWidth}
-          />
-        ))}
+        {/*
+          Bar values are unique, so the value is a stable identity. Rendering in
+          a fixed DOM order (by value) means React never re-orders nodes; bars
+          only change their translateX, so the CSS transition animates the move.
+        */}
+        {step
+          .map((bar, index) => ({ bar, index }))
+          .sort((a, b) => a.bar.value - b.bar.value)
+          .map(({ bar, index }) => (
+            <BarComponent
+              key={bar.value}
+              value={bar.value}
+              status={bar.status}
+              isMobileScreen={isMobileScreen}
+              index={index}
+              animationSpeed={animationSpeed}
+              barWidth={barWidth}
+            />
+          ))}
       </div>
     </div>
   )
