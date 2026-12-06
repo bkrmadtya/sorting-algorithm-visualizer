@@ -11,6 +11,14 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // Vite 2 uses Sass's legacy API and the project uses @import
+        silenceDeprecations: ['legacy-js-api', 'import']
+      }
+    }
+  },
   build: {
     outDir: './build'
   }

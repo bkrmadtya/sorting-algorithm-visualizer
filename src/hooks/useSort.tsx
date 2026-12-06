@@ -10,7 +10,7 @@ import {
   getSortingStatus
 } from '@/store/slice/sorting'
 
-type IState = number[]
+type IState = ReturnType<typeof setTimeout>[]
 
 const useSort = (): {
   currentStep: number

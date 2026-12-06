@@ -11,8 +11,8 @@
     "lint": "eslint --ext .ts,.tsx src/",
     "lint:fix": "eslint --fix --ext .ts,.tsx src/",
     "prettier": "prettier \"**/*.+(js|jsx|json|ts|tsx|css|scss|md|mdx|graphql)\" --write",
-    "deploy:draft": "rm -rf build && npm run build && netlify deploy -d build",
-    "deploy:prod": "rm -rf build && npm run build && netlify deploy -d build --prod"
+    "deploy:draft": "rm -rf build && npm run build && npx --yes netlify-cli deploy -d build",
+    "deploy:prod": "rm -rf build && npm run build && npx --yes netlify-cli deploy -d build --prod"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
@@ -31,6 +31,7 @@
     "react-router-dom": "^6.3.0"
   },
   "devDependencies": {
+    "@types/node": "22.19.0",
     "@types/react": "^18.0.8",
     "@types/react-dom": "^18.0.3",
     "@types/react-redux": "^7.1.24",
@@ -44,7 +45,7 @@
     "prettier": "^2.6.2",
     "sass": "^1.51.0",
     "simple-git-hooks": "^2.7.0",
-    "typescript": "^4.6.4",
+    "typescript": "^5.9.3",
     "vite": "^2.9.6"
   }
 }
