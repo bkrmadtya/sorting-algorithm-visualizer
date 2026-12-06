@@ -121,6 +121,35 @@ function expandOperation(
       break
     }
 
+    case 'move': {
+      const { from, to } = op
+      if (from === to) break
+
+      if (colorMode) {
+        // Frame 1: Highlight the bar being moved and its destination
+        state[from] = { ...state[from], status: BarStatus.SWAPPING }
+        state[to] = { ...state[to], status: BarStatus.SWAPPING }
+        frames.push(state.map(bar => ({ ...bar })))
+      }
+
+      // Frame 2: Move the bar, shifting the ones in between by one
+      const [moved] = state.splice(from, 1)
+      state.splice(to, 0, moved)
+      frames.push(state.map(bar => ({ ...bar })))
+
+      if (colorMode) {
+        // Frame 3: Reset highlighted bars (the destination bar shifted by one)
+        const shifted = from > to ? to + 1 : to - 1
+        for (const index of [to, shifted]) {
+          if (state[index].status === BarStatus.SWAPPING) {
+            state[index] = { ...state[index], status: BarStatus.UNSORTED }
+          }
+        }
+        frames.push(state.map(bar => ({ ...bar })))
+      }
+      break
+    }
+
     case 'mark': {
       const { indices, status } = op
 

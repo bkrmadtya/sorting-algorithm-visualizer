@@ -26,43 +26,27 @@ export default class MergeSort implements IAlgorithm {
     this.merge(left, mid, right)
   }
 
+  // In-place merge: the array is always a permutation of the input, so every
+  // frame shows real bars moving instead of values being copied over.
   private merge(left: number, mid: number, right: number): void {
-    const leftArr = this.values.slice(left, mid + 1)
-    const rightArr = this.values.slice(mid + 1, right + 1)
+    let i = left
+    let j = mid + 1
 
-    let i = 0
-    let j = 0
-    let k = left
+    while (i <= mid && j <= right) {
+      this.ops.push({ type: 'compare', indices: [i, j] })
 
-    while (i < leftArr.length && j < rightArr.length) {
-      // Compare elements from left and right subarrays
-      // Note: We use left+i and mid+1+j as conceptual indices for comparison visualization
-      this.ops.push({ type: 'compare', indices: [left + i, mid + 1 + j] })
-
-      if (leftArr[i] <= rightArr[j]) {
-        this.ops.push({ type: 'set', index: k, value: leftArr[i] })
-        this.values[k] = leftArr[i]
+      if (this.values[i] <= this.values[j]) {
+        // Left element is already in place
         i++
       } else {
-        this.ops.push({ type: 'set', index: k, value: rightArr[j] })
-        this.values[k] = rightArr[j]
+        // Move the right element in front of the left run
+        this.ops.push({ type: 'move', from: j, to: i })
+        const [value] = this.values.splice(j, 1)
+        this.values.splice(i, 0, value)
+        i++
+        mid++
         j++
       }
-      k++
-    }
-
-    while (i < leftArr.length) {
-      this.ops.push({ type: 'set', index: k, value: leftArr[i] })
-      this.values[k] = leftArr[i]
-      i++
-      k++
-    }
-
-    while (j < rightArr.length) {
-      this.ops.push({ type: 'set', index: k, value: rightArr[j] })
-      this.values[k] = rightArr[j]
-      j++
-      k++
     }
   }
 }
