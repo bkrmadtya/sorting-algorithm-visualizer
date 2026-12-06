@@ -58,18 +58,22 @@ const NavBar: FC<IProps> = ({ children }) => {
 
   return (
     <div className='navbar'>
-      <Header className='navbar__header'>
-        <Link to='/'>SORTING_VISUALIZER</Link>
-      </Header>
-      <div className='navbar__content'>
-        {children}
-        <button
-          className='navbar__theme-toggle'
-          onClick={handleThemeToggle}
-          aria-label={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} mode`}
-        >
-          {themeMode === 'dark' ? <SunIcon /> : <MoonIcon />}
-        </button>
+      <div className='navbar__inner'>
+        <Header className='navbar__header'>
+          <Link to='/'>SORTING_VISUALIZER</Link>
+        </Header>
+        <div className='navbar__content'>
+          {children}
+          <button
+            className='navbar__theme-toggle'
+            onClick={handleThemeToggle}
+            aria-label={`Switch to ${
+              themeMode === 'dark' ? 'light' : 'dark'
+            } mode`}
+          >
+            {themeMode === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </div>
       </div>
     </div>
   )

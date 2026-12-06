@@ -1,14 +1,25 @@
 .navbar {
   width: 100%;
-  padding: 0 32px;
+  // Matches the Home page side padding so the rows align at every width
+  padding: 0 24px;
   height: 56px;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color var(--transition-normal), border-color var(--transition-normal);
+
+  // Inner row matches the options row width; the bar background stays full width
+  &__inner {
+    width: 100%;
+    max-width: var(--content-width);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
   &__header {
     display: flex;
@@ -76,6 +87,10 @@
   @media screen and (max-width: 768px) {
     padding: 0 16px;
     height: 48px;
+
+    &__inner {
+      max-width: none;
+    }
 
     &__header a {
       font-size: 12px;

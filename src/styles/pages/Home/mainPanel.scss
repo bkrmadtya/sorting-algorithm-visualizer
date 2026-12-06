@@ -13,14 +13,20 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 32px;
     padding: 8px 0;
     flex-shrink: 0;
+    // Fixed width shared with the navbar on larger screens
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
 
     @media screen and (max-width: 768px) {
       flex-wrap: wrap;
+      justify-content: center;
       gap: 16px 24px;
+      max-width: none;
     }
   }
 

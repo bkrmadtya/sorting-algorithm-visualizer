@@ -18,6 +18,9 @@ html {
   
   // Fonts
   --font-mono: 'Space Mono', monospace;
+
+  // Fixed width shared by the navbar and the options row on larger screens
+  --content-width: 760px;
 }
 
 // Dark theme - Calculator LCD style (dark greenish-gray background, bright segments)
