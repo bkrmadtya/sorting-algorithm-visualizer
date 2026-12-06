@@ -8,12 +8,26 @@ import {
   randomArrayGenerator,
   expandOperationsToFrames
 } from '@/utils'
-import { BubbleSort, MergeSort, QuickSort } from '@/algorithms'
+import {
+  BubbleSort,
+  CocktailSort,
+  HeapSort,
+  InsertionSort,
+  MergeSort,
+  QuickSort,
+  SelectionSort,
+  ShellSort
+} from '@/algorithms'
 
 const Algorithm: Record<string, ISortingAlgorithm> = {
   'Bubble Sort': BubbleSort,
   'Merge Sort': MergeSort,
-  'Quick Sort': QuickSort
+  'Quick Sort': QuickSort,
+  'Insertion Sort': InsertionSort,
+  'Selection Sort': SelectionSort,
+  'Heap Sort': HeapSort,
+  'Shell Sort': ShellSort,
+  'Cocktail Shaker Sort': CocktailSort
 }
 
 interface AlgorithmState {

@@ -96,7 +96,7 @@ const SortingAlgorithm: FC = () => {
           </tr>
           <tr>
             <td>Insertion Sort</td>
-            <td>Sir C.A.R. Hoare</td>
+            <td>N/A</td>
             <td>Yes</td>
             <td>Yes</td>
             <td>Yes</td>
@@ -109,6 +109,30 @@ const SortingAlgorithm: FC = () => {
             <td>Yes</td>
             <td>No</td>
             <td>No</td>
+          </tr>
+          <tr>
+            <td>Selection Sort</td>
+            <td>N/A</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Shell Sort</td>
+            <td>Donald Shell</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Cocktail Shaker Sort</td>
+            <td>N/A</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>Yes</td>
           </tr>
         </tbody>
       </table>
