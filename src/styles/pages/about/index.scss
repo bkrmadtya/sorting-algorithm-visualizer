@@ -1,11 +1,20 @@
 .aboutPage {
-  max-width: 800px;
+  // Fills the space under the navbar and scrolls on its own, so the navbar
+  // keeps its size no matter how long the content is
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  min-height: calc(100vh - 100px);
-  margin: 0 auto;
-  padding: 48px 24px;
-  display: flex;
-  flex-direction: column;
+  overflow-y: auto;
+
+  &__body {
+    max-width: 800px;
+    width: 100%;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+  }
 
   &__header {
     font-size: 28px;
@@ -19,7 +28,7 @@
     font-size: 15px;
     font-weight: 400;
     color: var(--text-secondary);
-    text-align: center;
+    text-align: justify;
     line-height: 1.7;
     max-width: 600px;
     margin: 0 auto 48px;
@@ -65,6 +74,9 @@
       color: var(--accent-primary);
       text-decoration: none;
       transition: opacity var(--transition-fast);
+      // Long URLs must wrap instead of widening the table
+      overflow-wrap: anywhere;
+      word-break: break-word;
 
       &:hover {
         opacity: 0.8;
@@ -82,7 +94,9 @@
   }
 
   @media screen and (max-width: 768px) {
-    padding: 32px 16px;
+    &__body {
+      padding: 32px 16px;
+    }
 
     &__header {
       font-size: 22px;
@@ -93,12 +107,28 @@
       margin-bottom: 32px;
     }
 
-    &__details td {
-      padding: 12px 16px;
-      font-size: 13px;
+    // Stack label above value so long links get the full card width
+    &__details {
+      table-layout: fixed;
 
-      &:first-child {
-        width: 80px;
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      td {
+        padding: 12px 16px;
+        font-size: 13px;
+
+        &:first-child {
+          width: 100%;
+          padding-bottom: 0;
+        }
+
+        &:last-child {
+          padding-top: 4px;
+        }
       }
     }
   }

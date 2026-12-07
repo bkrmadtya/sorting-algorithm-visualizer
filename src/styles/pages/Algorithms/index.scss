@@ -5,12 +5,14 @@
   display: grid;
   grid-template-columns: 240px 1fr;
   grid-template-areas: 'side main';
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   width: 100%;
   overflow: hidden;
 
   @media screen and (max-width: 768px) {
-    grid-template-columns: 1fr;
+    // minmax(0, ...) lets the column shrink below its content's min width
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'main';
   }
 }

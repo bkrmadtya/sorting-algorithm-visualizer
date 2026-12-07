@@ -120,6 +120,16 @@
 
       .sorting-algo-table {
         font-size: 11px;
+        // Scroll the table horizontally instead of overflowing the page
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+
+        td,
+        th {
+          white-space: nowrap;
+        }
 
         th {
           font-size: 10px;

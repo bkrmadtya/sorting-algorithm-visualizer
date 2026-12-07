@@ -3,6 +3,8 @@
   // Matches the Home page side padding so the rows align at every width
   padding: 0 24px;
   height: 56px;
+  // Never let a tall page squeeze the navbar
+  flex-shrink: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
