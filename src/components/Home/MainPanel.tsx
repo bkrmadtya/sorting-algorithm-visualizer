@@ -20,10 +20,12 @@ const MainPanel: FC = () => {
   } = useSort()
   return (
     <div className='mainPanel'>
-      <OptionContainer />
       <BarContainer step={steps[currentStep]} />
-      <Controls {...{ isPlaying, sort, pause, reset, previousStep, nextStep }} />
       <LegendContainer />
+      <Controls
+        {...{ isPlaying, sort, pause, reset, previousStep, nextStep }}
+      />
+      <OptionContainer />
     </div>
   )
 }
