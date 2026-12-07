@@ -10,6 +10,8 @@ interface IProps {
   index: number
   animationSpeed: number
   barWidth: number
+  maxValue: number
+  maxBarHeight: number
 }
 
 const Bar: FC<IProps> = ({
@@ -19,10 +21,13 @@ const Bar: FC<IProps> = ({
   isMobileScreen,
   index,
   animationSpeed,
-  barWidth
+  barWidth,
+  maxValue,
+  maxBarHeight
 }: IProps) => {
   // Bar thickness (the actual visible width of the bar)
-  const barThickness = isMobileScreen ? 4 : 6
+  // (the slot width minus a small gap between neighbouring bars)
+  const barThickness = barWidth - (isMobileScreen ? 1 : 2)
 
   // While swapping, the greater bar moves up and the lesser bar moves down
   const liftHeight = isMobileScreen ? 6 : 20
@@ -36,6 +41,12 @@ const Bar: FC<IProps> = ({
   const segmentSize = isMobileScreen ? 9 : 12
   const gapSize = isMobileScreen ? 0.5 : 0.5
 
+  // Scale to the stage so the tallest bar fills it; fall back to fixed scale
+  const barHeight =
+    maxBarHeight > 0
+      ? (value / maxValue) * maxBarHeight
+      : value * (isMobileScreen ? 1.5 : 2)
+
   const barStyle: React.CSSProperties = {
     position: 'absolute',
     left: 0,
@@ -43,7 +54,7 @@ const Bar: FC<IProps> = ({
     // down is not clipped by the container's overflow: hidden
     bottom: liftHeight,
     width: barThickness,
-    height: value * (isMobileScreen ? 1.5 : 2),
+    height: barHeight,
     background: `repeating-linear-gradient(
       to top,
       var(--${status}) 0px,
