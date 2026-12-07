@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
 
 @import './pages/';
 @import './shared/';
@@ -8,7 +8,7 @@ html {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-mono);
 }
 
 :root {
@@ -17,7 +17,7 @@ html {
   --transition-normal: 250ms ease;
   
   // Fonts
-  --font-mono: 'Space Mono', monospace;
+  --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   // Fixed width shared by the navbar and the options row on larger screens
   --content-width: 760px;
@@ -79,6 +79,11 @@ html {
   --LESSER: #1e7898;
   --SWAPPING: #7b3fa0;
   --UNSORTED: #505848;
+}
+
+html,
+body {
+  background: var(--bg-primary);
 }
 
 #root {
